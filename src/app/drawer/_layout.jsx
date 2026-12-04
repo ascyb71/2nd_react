@@ -12,7 +12,6 @@ export default function DrawerLayout() {
       <Drawer
         screenOptions={{
           drawerActiveTintColor: "#1D4ED8",
-          // Bouton "Déconnexion" en haut à droite de chaque écran du Drawer
           headerRight: () => (
             <Pressable onPress={logout} style={{ marginRight: 15 }}>
               <Text style={{ color: "#DC2626", fontWeight: "bold" }}>Déconnexion</Text>
@@ -24,8 +23,10 @@ export default function DrawerLayout() {
           name="tabs"
           options={{ title: "Bonjour " + user?.nom, drawerLabel: "Accueil" }}
         />
-
-        {/* Visible dans le menu UNIQUEMENT pour le DG */}
+        <Drawer.Screen
+          name="commandes"
+          options={{ title: "Mes commandes", drawerLabel: "Mes commandes" }}
+        />
         <Drawer.Protected guard={estDG}>
           <Drawer.Screen
             name="ca"
